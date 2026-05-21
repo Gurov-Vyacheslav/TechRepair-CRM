@@ -45,7 +45,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services
     .AddRazorPages(options =>
     {
-        options.Conventions.AuthorizeFolder("/");
+        options.Conventions.AuthorizeFolder("/Orders");
+
         options.Conventions.AllowAnonymousToPage("/Account/Login");
         options.Conventions.AllowAnonymousToPage("/Account/AccessDenied");
     })
@@ -55,13 +56,13 @@ builder.Services
 
         messages.SetValueMustNotBeNullAccessor(_ => "Поле обязательно.");
         messages.SetAttemptedValueIsInvalidAccessor((value, fieldName) =>
-            $"Значение «{value}» недопустимо для поля «{fieldName}».");
+            $"Значение «{value}» недопустимо для поля «{fieldName}\".");
         messages.SetMissingBindRequiredValueAccessor(fieldName =>
             $"Поле «{fieldName}» обязательно.");
         messages.SetMissingKeyOrValueAccessor(() =>
             "Не указано значение.");
         messages.SetUnknownValueIsInvalidAccessor(fieldName =>
-            $"Недопустимое значение для поля «{fieldName}».");
+            $"Недопустимое значение для поля «{fieldName}\".");
         messages.SetValueIsInvalidAccessor(value =>
             $"Значение «{value}» недопустимо.");
         messages.SetNonPropertyAttemptedValueIsInvalidAccessor(value =>
@@ -72,19 +73,22 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
-builder.Services.AddControllers();
-
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddScoped<ILayoutUserContextService, LayoutUserContextService>();
 
 builder.Services.AddScoped<IOrderQueryService, OrderQueryService>();
 builder.Services.AddScoped<IOrderCommandService, OrderCommandService>();
+builder.Services.AddScoped<IOrderStatusService, OrderStatusService>();
 
 builder.Services.AddScoped<ILookupService, LookupService>();
 
 builder.Services.AddScoped<IClientQueryService, ClientQueryService>();
 builder.Services.AddScoped<IClientCommandService, ClientCommandService>();
+
+builder.Services.AddScoped<IDeviceQueryService, DeviceQueryService>();
+builder.Services.AddScoped<IDeviceCommandService, DeviceCommandService>();
+builder.Services.AddScoped<IDeviceValidationService, DeviceValidationService>();
 
 builder.Services.AddScoped<IReferenceQueryService, ReferenceQueryService>();
 builder.Services.AddScoped<IReferenceCommandService, ReferenceCommandService>();
@@ -92,30 +96,16 @@ builder.Services.AddScoped<IReferenceCommandService, ReferenceCommandService>();
 builder.Services.AddScoped<IReportQueryService, ReportQueryService>();
 
 builder.Services.AddScoped<IUserAdminService, UserAdminService>();
-
-builder.Services.AddScoped<IDeviceQueryService, DeviceQueryService>();
-builder.Services.AddScoped<IDeviceCommandService, DeviceCommandService>();
-builder.Services.AddScoped<IDeviceValidationService, DeviceValidationService>();
+builder.Services.AddScoped<IUserValidationService, UserValidationService>();
 
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<ITechnicianWorkService, TechnicianWorkService>();
-builder.Services.AddScoped<IOrderStatusService, OrderStatusService>();
 
-builder.Services.AddScoped<IUserValidationService, UserValidationService>();
 builder.Services.AddScoped<IEntityValidationService, EntityValidationService>();
-
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
 await IdentitySeeder.SeedAsync(app.Services);
-
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
 
 app.UseStaticFiles();
 
@@ -124,7 +114,6 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
 app.MapRazorPages();
 
 app.Run();
