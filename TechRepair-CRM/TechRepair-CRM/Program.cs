@@ -45,7 +45,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services
     .AddRazorPages(options =>
     {
-        options.Conventions.AuthorizeFolder("/Orders");
+        options.Conventions.AuthorizeFolder("/");
         options.Conventions.AllowAnonymousToPage("/Account/Login");
         options.Conventions.AllowAnonymousToPage("/Account/AccessDenied");
     })
