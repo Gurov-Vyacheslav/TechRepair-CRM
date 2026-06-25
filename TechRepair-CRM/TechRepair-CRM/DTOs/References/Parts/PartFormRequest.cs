@@ -15,7 +15,7 @@ public record PartFormRequest
     public string? Manufacturer { get; set; }
 
     [Required(ErrorMessage = "Цена детали обязательна.")]
-    [Range(typeof(decimal), "0", "99999999.99", ErrorMessage = "Цена детали не может быть отрицательной.")]
+    [Range(typeof(decimal), "0", "99999999", ErrorMessage = "Цена детали не может быть отрицательной.")]
     [Display(Name = "Цена детали")]
     public decimal DefaultPrice { get; set; }
 

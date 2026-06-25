@@ -44,7 +44,7 @@ public class ReferenceCommandService : IReferenceCommandService
     {
         EnsureServiceValuesAreValid(request);
 
-        var service = await GetServiceOrThrowAsync(id);
+        var service = await _entityValidationService.GetServiceOrThrowAsync(id);
 
         await EnsureServiceNameIsUniqueAsync(request.ServiceName, id);
 
@@ -65,13 +65,7 @@ public class ReferenceCommandService : IReferenceCommandService
         if (request.EstimatedDuration < 0)
             throw new InvalidOperationException("Оценочная длительность не может быть отрицательной.");
     }
-
-    private async Task<Service> GetServiceOrThrowAsync(int id)
-    {
-        var service = await _db.Services.FindAsync(id);
-
-        return service ?? throw new InvalidOperationException("Услуга не найдена.");
-    }
+    
 
     private async Task EnsureServiceNameIsUniqueAsync(string serviceName, int exceptId = 0)
     {
@@ -109,7 +103,7 @@ public class ReferenceCommandService : IReferenceCommandService
     {
         EnsurePartValuesAreValid(request);
 
-        var part = await GetPartOrThrowAsync(id);
+        var part = await _entityValidationService.GetPartOrThrowAsync(id);
 
         await EnsurePartNumberIsUniqueAsync(request.PartNumber, id);
 
@@ -127,13 +121,6 @@ public class ReferenceCommandService : IReferenceCommandService
     {
         if (request.DefaultPrice < 0)
             throw new InvalidOperationException("Текущая цена не может быть отрицательной.");
-    }
-
-    private async Task<Part> GetPartOrThrowAsync(int id)
-    {
-        var part = await _db.Parts.FindAsync(id);
-
-        return part ?? throw new InvalidOperationException("Деталь не найдена.");
     }
 
     private async Task EnsurePartNumberIsUniqueAsync(string? partNumber, int exceptId = 0)

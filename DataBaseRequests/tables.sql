@@ -170,7 +170,7 @@ CREATE INDEX idx_order_status_history_status_id
 CREATE INDEX idx_order_status_history_changed_at
     ON order_status_history(changed_at);
 
-CREATE INDEX idx_order_status_history_order_changed_at
+CREATE UNIQUE INDEX ux_order_status_history_order_changed_at
     ON order_status_history(order_id, changed_at);
 
 

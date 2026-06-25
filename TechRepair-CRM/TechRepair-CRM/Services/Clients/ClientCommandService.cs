@@ -43,7 +43,7 @@ public class ClientCommandService : IClientCommandService
             Email = request.Email,
             Address = request.Address,
             RegistrationDate = DateTime.Now,
-            Notes = request.Notes
+            Notes = request.ClientNotes
         };
 
         var device = new Device
@@ -53,9 +53,10 @@ public class ClientCommandService : IClientCommandService
             Brand = request.Brand,
             Model = request.Model,
             SerialNumber = _deviceValidationService.NormalizeNullable(request.SerialNumber),
+            PurchaseDate = request.PurchaseDate,
             EquipmentDescription = request.EquipmentDescription,
             ExternalCondition = request.ExternalCondition,
-            Notes = request.Notes
+            Notes = request.DeviceNotes
         };
 
         _db.Clients.Add(client);

@@ -19,6 +19,9 @@ public record CreateClientWithDeviceRequest
     [EmailAddress(ErrorMessage = "Введите корректный email.")]
     [Display(Name = "Email")]
     public string? Email { get; set; }
+    
+    [Display(Name = "Заметки клиента")]
+    public string? ClientNotes { get; set; }
 
     [Display(Name = "Адрес")]
     public string? Address { get; set; }
@@ -42,6 +45,9 @@ public record CreateClientWithDeviceRequest
     [Display(Name = "Внешнее состояние")]
     public string? ExternalCondition { get; set; }
 
-    [Display(Name = "Заметки")]
-    public string? Notes { get; set; }
+    [Display(Name = "Дата покупки")]
+    public DateOnly? PurchaseDate { get; set; }
+
+    [Display(Name = "Заметки устройства")]
+    public string? DeviceNotes { get; set; }
 }

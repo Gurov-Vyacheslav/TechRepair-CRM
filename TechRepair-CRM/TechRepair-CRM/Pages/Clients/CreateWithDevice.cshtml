@@ -44,9 +44,9 @@
         </div>
 
         <div class="form-field">
-            <label asp-for="Input.Notes" class="form-label"></label>
-            <textarea asp-for="Input.Notes" class="form-control"></textarea>
-            <span asp-validation-for="Input.Notes" class="validation-message"></span>
+            <label asp-for="Input.ClientNotes" class="form-label"></label>
+            <textarea asp-for="Input.ClientNotes" class="form-control"></textarea>
+            <span asp-validation-for="Input.ClientNotes" class="validation-message"></span>
         </div>
 
         <h2>Устройство</h2>
@@ -76,6 +76,12 @@
             <input asp-for="Input.SerialNumber" class="form-control" />
             <span asp-validation-for="Input.SerialNumber" class="validation-message"></span>
         </div>
+        
+        <div class="form-field">
+            <label asp-for="Input.PurchaseDate" class="form-label"></label>
+            <input asp-for="Input.PurchaseDate" type="date" class="form-control" />
+            <span asp-validation-for="Input.PurchaseDate" class="validation-message"></span>
+        </div>
 
         <div class="form-field">
             <label asp-for="Input.EquipmentDescription" class="form-label"></label>
@@ -87,6 +93,12 @@
             <label asp-for="Input.ExternalCondition" class="form-label"></label>
             <textarea asp-for="Input.ExternalCondition" class="form-control"></textarea>
             <span asp-validation-for="Input.ExternalCondition" class="validation-message"></span>
+        </div>
+        
+        <div class="form-field">
+            <label asp-for="Input.DeviceNotes" class="form-label"></label>
+            <textarea asp-for="Input.DeviceNotes" class="form-control"></textarea>
+            <span asp-validation-for="Input.DeviceNotes" class="validation-message"></span>
         </div>
 
         <div class="form-actions">
